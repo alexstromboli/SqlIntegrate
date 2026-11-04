@@ -803,6 +803,7 @@ The test schema provides comprehensive coverage of PostgreSQL features:
 | `test_json` | JSON/JSONB handling |
 | `get_composite` | Nested composite access with destructuring |
 | `test_distinct_on_several` | `DISTINCT ON` over a list of expressions, one of them nullable |
+| `test_ranking_columns` | `ROW_NUMBER`, `RANK` and `DENSE_RANK` as result columns, typed `bigint` as PostgreSQL returns them, alone and in arithmetic |
 
 ### Test Coverage Areas (from test_points.txt)
 

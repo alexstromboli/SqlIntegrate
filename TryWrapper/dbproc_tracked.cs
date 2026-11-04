@@ -2845,7 +2845,7 @@ namespace GeneratedTracked
 		#region persons_getall
 		public class persons_getall_Result_users
 		{
-			public int? num;
+			public long? num;
 			public Guid? id;
 			public string lastname;
 			public string firstname;
@@ -2858,7 +2858,7 @@ namespace GeneratedTracked
 		public class persons_getall_Result_ownership
 		{
 			public string lastname;
-			public int? num;
+			public long? num;
 			public int? id;
 			public string name;
 			public int[] extents;
@@ -2908,7 +2908,7 @@ namespace GeneratedTracked
 									{
 										Set.Add (new persons_getall_Result_users
 										{
-											num = Rdr["num"] as int?,
+											num = Rdr["num"] as long?,
 											id = Rdr["id"] as Guid?,
 											lastname = Rdr["lastname"] as string,
 											firstname = Rdr["firstname"] as string,
@@ -2939,7 +2939,7 @@ namespace GeneratedTracked
 										Set.Add (new persons_getall_Result_ownership
 										{
 											lastname = Rdr["lastname"] as string,
-											num = Rdr["num"] as int?,
+											num = Rdr["num"] as long?,
 											id = Rdr["id"] as int?,
 											name = Rdr["name"] as string,
 											extents = Rdr["extents"] as int[]
@@ -3702,6 +3702,88 @@ namespace GeneratedTracked
 							if (Tran != null)
 							{
 								Tran.Commit ();
+							}
+						}
+					}
+
+					return Result;
+				}
+				finally
+				{
+					DbProc.Tracker.OnExit (Tracking);
+				}
+			}
+		}
+		#endregion
+
+		#region test_ranking_columns
+		public class test_ranking_columns_Result_sample
+		{
+			public long? row_num;
+			public long? rank_num;
+			public long? dense_num;
+			public long? row_offset;
+		}
+
+		public List<test_ranking_columns_Result_sample> test_ranking_columns ()
+		{
+			return test_ranking_columnsAsync ().Result;
+		}
+
+		public async Task<List<test_ranking_columns_Result_sample>> test_ranking_columnsAsync ()
+		{
+			List<test_ranking_columns_Result_sample> Result = null;
+
+			using (var Tracking = DbProc.Tracker.OnEnter ("alexey", "test_ranking_columns"))
+			{
+				try
+				{
+					using (var Tran = await DbProc.BeginTransactionOptionalAsync ())
+					{
+						using (var Cmd = Conn.CreateCommand ())
+						{
+							Cmd.CommandText = "call \"alexey\".\"test_ranking_columns\" (@sample);";
+							Cmd.Parameters.Add (new NpgsqlParameter ("@sample", NpgsqlDbType.Refcursor) { Direction = ParameterDirection.InputOutput, Value = "sample" });
+
+							DbProc.Tracker.OnBeforeExecute (Tracking, Cmd);
+							int Affected = await Cmd.ExecuteNonQueryAsync ();
+							DbProc.Tracker.OnAfterExecute (Tracking, Cmd, Affected);
+
+							using (var ResCmd = Conn.CreateCommand ())
+							{
+								ResCmd.CommandText = "FETCH ALL IN \"sample\";";
+								List<test_ranking_columns_Result_sample> Set = new List<test_ranking_columns_Result_sample> ();
+
+								DbProc.Tracker.OnBeforeFetchCursor (Tracking, "sample", ResCmd);
+
+								using (var Rdr = await ResCmd.ExecuteReaderAsync ())
+								{
+									while (Rdr.Read ())
+									{
+										Set.Add (new test_ranking_columns_Result_sample
+										{
+											row_num = Rdr["row_num"] as long?,
+											rank_num = Rdr["rank_num"] as long?,
+											dense_num = Rdr["dense_num"] as long?,
+											row_offset = Rdr["row_offset"] as long?
+										});
+									}
+								}
+
+								DbProc.Tracker.OnAfterFetchCursor (Tracking, "sample", ResCmd, Set.Count);
+
+								Result = Set;
+							}
+
+							using (var cmdClose = Conn.CreateCommand ())
+							{
+								cmdClose.CommandText = "CLOSE \"sample\";";
+								await cmdClose.ExecuteNonQueryAsync ();
+							}
+
+							if (Tran != null)
+							{
+								await Tran.CommitAsync ();
 							}
 						}
 					}

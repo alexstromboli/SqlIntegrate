@@ -1981,7 +1981,7 @@
           "Columns": [
             {
               "Name": "num",
-              "Type": "int"
+              "Type": "bigint"
             },
             {
               "Name": "id",
@@ -2023,7 +2023,7 @@
             },
             {
               "Name": "num",
-              "Type": "int"
+              "Type": "bigint"
             },
             {
               "Name": "id",
@@ -2480,6 +2480,41 @@
             {
               "Name": "in",
               "Type": "int"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Schema": "USER",
+      "Name": "test_ranking_columns",
+      "Arguments": [
+        {
+          "Name": "sample",
+          "Type": "refcursor",
+          "IsOut": true
+        }
+      ],
+      "ResultSets": [
+        {
+          "Name": "sample",
+          "Comments": [],
+          "Columns": [
+            {
+              "Name": "row_num",
+              "Type": "bigint"
+            },
+            {
+              "Name": "rank_num",
+              "Type": "bigint"
+            },
+            {
+              "Name": "dense_num",
+              "Type": "bigint"
+            },
+            {
+              "Name": "row_offset",
+              "Type": "bigint"
             }
           ]
         }

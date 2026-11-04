@@ -1749,3 +1749,20 @@ BEGIN
     ORDER BY runs.kind, runs.id_farm, runs.id_node, runs.started DESC;
 END;
 $$;
+
+-- The ranking window functions as result columns. PostgreSQL returns bigint for all three
+-- of row_number, rank and dense_rank, and for arithmetic on them with an integer literal,
+-- so the report has to say bigint: a column typed int is read as a boxed int and comes
+-- back null for every row of the bigint the server sends.
+CREATE PROCEDURE test_ranking_columns (INOUT sample refcursor)
+LANGUAGE 'plpgsql'
+AS $$
+BEGIN
+    OPEN sample FOR
+    SELECT  ROW_NUMBER () OVER (ORDER BY Persons.id) AS row_num,
+            RANK () OVER (ORDER BY Persons.lastname) AS rank_num,
+            DENSE_RANK () OVER (PARTITION BY Persons.lastname ORDER BY Persons.id) AS dense_num,
+            ROW_NUMBER () OVER (ORDER BY Persons.id) - 1 AS row_offset
+    FROM ext.Persons AS Persons;
+END;
+$$;

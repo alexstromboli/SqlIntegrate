@@ -775,7 +775,7 @@ namespace DbAnalysis
 						from _6 in SqlToken (")")
 						// here: PFilterWhereClauseOptionalST?
 						select (Func<RequestContext, NamedTyped>)
-							(rc => new NamedTyped (rn, DatabaseContext.TypeMap.Int.SourcedCalculated (rn)))
+							(rc => new NamedTyped (rn, DatabaseContext.TypeMap.BigInt.SourcedCalculated (rn)))
 					)
 					.Or (
 						from f in AnyTokenST ("lag", "lead", "first_value", "last_value", "nth_value")
