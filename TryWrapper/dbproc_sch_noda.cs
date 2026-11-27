@@ -164,6 +164,72 @@ namespace Generated
 			this.DbProc = DbProc;
 		}
 
+		#region dml_returning_into
+		public class dml_returning_into_Result_result
+		{
+			public int? height;
+			public int? id;
+			public string category;
+			public string name;
+		}
+
+		public List<dml_returning_into_Result_result> dml_returning_into ()
+		{
+			return dml_returning_intoAsync ().Result;
+		}
+
+		public async Task<List<dml_returning_into_Result_result>> dml_returning_intoAsync ()
+		{
+			List<dml_returning_into_Result_result> Result = null;
+
+			using (var Tran = await DbProc.BeginTransactionOptionalAsync ())
+			{
+				using (var Cmd = Conn.CreateCommand ())
+				{
+					Cmd.CommandText = "call \"alexey\".\"dml_returning_into\" (@result);";
+					Cmd.Parameters.Add (new NpgsqlParameter ("@result", NpgsqlDbType.Refcursor) { Direction = ParameterDirection.InputOutput, Value = "result" });
+
+					await Cmd.ExecuteNonQueryAsync ();
+
+					using (var ResCmd = Conn.CreateCommand ())
+					{
+						ResCmd.CommandText = "FETCH ALL IN \"result\";";
+						List<dml_returning_into_Result_result> Set = new List<dml_returning_into_Result_result> ();
+
+						using (var Rdr = await ResCmd.ExecuteReaderAsync ())
+						{
+							while (Rdr.Read ())
+							{
+								Set.Add (new dml_returning_into_Result_result
+								{
+									height = Rdr["height"] as int?,
+									id = Rdr["id"] as int?,
+									category = Rdr["category"] as string,
+									name = Rdr["name"] as string
+								});
+							}
+						}
+
+						Result = Set;
+					}
+
+					using (var cmdClose = Conn.CreateCommand ())
+					{
+						cmdClose.CommandText = "CLOSE \"result\";";
+						await cmdClose.ExecuteNonQueryAsync ();
+					}
+
+					if (Tran != null)
+					{
+						await Tran.CommitAsync ();
+					}
+				}
+			}
+
+			return Result;
+		}
+		#endregion
+
 		#region get_aggregates
 		public class get_aggregates_Result_result
 		{

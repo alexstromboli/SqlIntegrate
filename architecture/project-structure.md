@@ -798,6 +798,7 @@ The test schema provides comprehensive coverage of PostgreSQL features:
 | `get_operators` | ALL, ANY, BETWEEN, unary operators, IS TRUE/IS NOT TRUE |
 | `test_loops` | FOR, WHILE, FOREACH with arrays, DELETE USING, = ANY(array) |
 | `get_returning` | INSERT/UPDATE/DELETE with RETURNING |
+| `dml_returning_into` | `RETURNING … INTO` on UPDATE and DELETE: an expression into one variable, several columns into several |
 | `get_dml_cte_columns` | Data-modifying CTEs as a source: RETURNING selected by name, aggregated, aliased, `RETURNING *`, joined to a table, and absent |
 | `test_out` | INOUT parameters with arrays |
 | `test_json` | JSON/JSONB handling |
@@ -815,7 +816,7 @@ The test schema provides comprehensive coverage of PostgreSQL features:
 - **Array Operations:** Literals, unnest, indexing, aggregation
 - **Aggregate Functions:** SUM, AVG, COUNT
 - **Complex Expressions:** CASE, NULL handling, operators
-- **DML with RETURNING:** INSERT, UPDATE, DELETE
+- **DML with RETURNING:** INSERT, UPDATE, DELETE, each also with `INTO` variables
 - **DML Extensions:** DELETE with USING clause, = ANY(array) conditions
 - **Control Flow:** FOR, WHILE, FOREACH loops
 - **Parameter Passing:** IN, OUT, INOUT with arrays

@@ -106,6 +106,41 @@
   "Procedures": [
     {
       "Schema": "USER",
+      "Name": "dml_returning_into",
+      "Arguments": [
+        {
+          "Name": "result",
+          "Type": "refcursor",
+          "IsOut": true
+        }
+      ],
+      "ResultSets": [
+        {
+          "Name": "result",
+          "Comments": [],
+          "Columns": [
+            {
+              "Name": "height",
+              "Type": "int"
+            },
+            {
+              "Name": "id",
+              "Type": "int"
+            },
+            {
+              "Name": "category",
+              "Type": "varchar"
+            },
+            {
+              "Name": "name",
+              "Type": "varchar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Schema": "USER",
       "Name": "get_aggregates",
       "Arguments": [
         {

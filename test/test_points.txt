@@ -78,6 +78,7 @@
 + - insert on conflict
 + update
 + delete
++ - returning into, on insert, update and delete
 + - delete with USING clause
 + - = ANY(array) in conditions
 + loops

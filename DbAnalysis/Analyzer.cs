@@ -1418,6 +1418,23 @@ namespace DbAnalysis
 				;
 			PFullSelectStatementRefST.Parser = PSelectFullST;
 
+			// RETURNING output_list [ INTO target [, ...] ], shared by INSERT, UPDATE and DELETE.
+			// Yields the RETURNING list, which is the statement's result shape. INTO only moves
+			// the returned row into PL/pgSQL variables and leaves that shape as it is.
+			var PReturningClauseOptionalST =
+				(
+					from _1 in SqlToken ("returning")
+					from _sel in PSelectListST
+					from _into in
+					(
+						from _1 in SqlToken ("into")
+						from _2 in PQualifiedIdentifierLST.CommaDelimitedST ()
+						select 0
+					).Optional ()
+					select _sel
+				).Optional ()
+				;
+
 			var PInsertFullST =
 					// insert
 					from cte in PCteTopOptionalST
@@ -1449,18 +1466,7 @@ namespace DbAnalysis
 							)
 						select 0
 					).Optional ()
-					from returning in
-					(
-						from _1 in SqlToken ("returning")
-						from _sel in PSelectListST
-						from into_t1 in
-						(
-							from _1 in SqlToken ("into")
-							from _2 in PQualifiedIdentifierLST.CommaDelimitedST ()
-							select 0
-						).Optional ()
-						select _sel
-					).Optional ()
+					from returning in PReturningClauseOptionalST
 					select returning.IsDefined
 						? new FullSelectStatement (null,
 							new SelectStatement (returning.Get (),
@@ -1476,12 +1482,7 @@ namespace DbAnalysis
 					from al in PTableAliasClauseOptionalST (null)
 					from _3 in PFromClauseOptionalST
 					from _4 in PWhereClauseOptionalST
-					from returning in
-					(
-						from _1 in SqlToken ("returning")
-						from _sel in PSelectListST
-						select _sel
-					).Optional ()
+					from returning in PReturningClauseOptionalST
 					select returning.IsDefined
 						? new FullSelectStatement (null,
 							new SelectStatement (returning.Get (),
@@ -1512,12 +1513,7 @@ namespace DbAnalysis
 					).CommaDelimitedST ().AtLeastOnce ()
 					from _5 in PFromClauseOptionalST
 					from _6 in PWhereClauseOptionalST
-					from returning in
-					(
-						from _1 in SqlToken ("returning")
-						from _sel in PSelectListST
-						select _sel
-					).Optional ()
+					from returning in PReturningClauseOptionalST
 					select returning.IsDefined
 						? new FullSelectStatement (null,
 							new SelectStatement (returning.Get (),

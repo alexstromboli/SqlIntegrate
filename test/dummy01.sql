@@ -1766,3 +1766,40 @@ BEGIN
     FROM ext.Persons AS Persons;
 END;
 $$;
+
+-- DROP PROCEDURE dml_returning_into;
+-- RETURNING ... INTO reads values from the affected row into variables, on UPDATE and DELETE
+-- as on INSERT. The RETURNING list may hold expressions, and INTO may name several targets.
+CREATE PROCEDURE dml_returning_into
+(
+    INOUT result refcursor
+)
+LANGUAGE 'plpgsql'
+AS $$
+DECLARE
+       v_height int;
+       v_id int;
+       v_category varchar(30);
+       v_name varchar(30);
+BEGIN
+    -- update, an expression read back into one variable
+    UPDATE VoidThings
+    SET height = VoidThings.height + 1
+    WHERE VoidThings.id = 1
+    RETURNING VoidThings.height - 1 INTO v_height;
+
+    -- update, several columns into several variables
+    UPDATE VoidThings
+    SET stub = 0
+    WHERE VoidThings.id = 2
+    RETURNING VoidThings.id, VoidThings.category INTO v_id, v_category;
+
+    -- delete
+    DELETE FROM Rooms
+    WHERE Rooms.id = 5
+    RETURNING Rooms.name INTO v_name;
+
+    OPEN result FOR
+    SELECT v_height AS height, v_id AS id, v_category AS category, v_name AS name;
+END;
+$$;
