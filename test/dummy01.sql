@@ -517,6 +517,8 @@ BEGIN
             -- JSON_AGG/JSONB_AGG: aggregate into JSON array
             json_agg(id_room) AS json_agg_test,
             jsonb_agg(id_room) AS jsonb_agg_test,
+            json_agg(id_room ORDER BY id_room DESC) AS json_agg_ord,
+            jsonb_agg(jsonb_build_object('room', id_room, 'person', id_person) ORDER BY id_room) FILTER (WHERE id_room != 8) AS jsonb_agg_ord,
             -- JSON_OBJECT_AGG/JSONB_OBJECT_AGG: aggregate key/value into JSON object
             json_object_agg(id_room, id_person) AS json_obj_agg_test,
             jsonb_object_agg(id_room, id_person) AS jsonb_obj_agg_test,

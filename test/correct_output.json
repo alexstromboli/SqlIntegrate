@@ -418,6 +418,14 @@
               "Type": "jsonb"
             },
             {
+              "Name": "json_agg_ord",
+              "Type": "json"
+            },
+            {
+              "Name": "jsonb_agg_ord",
+              "Type": "jsonb"
+            },
+            {
               "Name": "json_obj_agg_test",
               "Type": "json"
             },

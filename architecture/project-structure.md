@@ -792,7 +792,7 @@ The test schema provides comprehensive coverage of PostgreSQL features:
 | `Persons_GetAll` | Multiple result sets, ROW_NUMBER, complex JOIN |
 | `GetDeptChain` | CTE, RECURSIVE, UNION, comments |
 | `RoomsForPerson` | INOUT parameters, arrays, type casts, defaults |
-| `get_array` | Array handling, enum_range, array operations |
+| `get_array` | Array handling, enum_range, array operations, aggregates into arrays and JSON with ORDER BY and FILTER |
 | `get_value_types` | Comprehensive types, expressions, CASE |
 | `get_aggregates` | GROUP BY, aggregates, OVER clauses |
 | `get_operators` | ALL, ANY, BETWEEN, unary operators, IS TRUE/IS NOT TRUE |

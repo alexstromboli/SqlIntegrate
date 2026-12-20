@@ -471,6 +471,8 @@ namespace GeneratedTracked
 			public bool? every_test;
 			public string json_agg_test;
 			public string jsonb_agg_test;
+			public string json_agg_ord;
+			public string jsonb_agg_ord;
 			public string json_obj_agg_test;
 			public string jsonb_obj_agg_test;
 			public string to_json_test;
@@ -622,6 +624,8 @@ namespace GeneratedTracked
 											every_test = Rdr["every_test"] as bool?,
 											json_agg_test = Rdr["json_agg_test"] as string,
 											jsonb_agg_test = Rdr["jsonb_agg_test"] as string,
+											json_agg_ord = Rdr["json_agg_ord"] as string,
+											jsonb_agg_ord = Rdr["jsonb_agg_ord"] as string,
 											json_obj_agg_test = Rdr["json_obj_agg_test"] as string,
 											jsonb_obj_agg_test = Rdr["jsonb_obj_agg_test"] as string,
 											to_json_test = Rdr["to_json_test"] as string,

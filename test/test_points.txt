@@ -42,6 +42,7 @@
 - json operators
 
 + aggregates
++ - json_agg and jsonb_agg with ORDER BY and FILTER
 + expression types
 + - precedence
 + open insert returning

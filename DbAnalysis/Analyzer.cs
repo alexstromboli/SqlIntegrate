@@ -911,16 +911,16 @@ namespace DbAnalysis
 							new NamedTyped (f, DatabaseContext.TypeMap.Bool.SourcedCalculated (f)))
 					)
 					.Or (
-						from f in SqlToken ("json_agg")
-						from exp in PExpressionRefST.Get.InParentsST ()
+						from f in AnyTokenST ("json_agg", "jsonb_agg")
+						from _1 in SqlToken ("(")
+						from _2 in SqlToken ("distinct").Optional ()
+						from exp in PExpressionRefST.Get
+						from ord in POrderByClauseOptionalST
+						from _3 in SqlToken (")")
+						from filter in PFilterWhereClauseOptionalST
 						select (Func<RequestContext, NamedTyped>)(rc =>
-							new NamedTyped (f, DatabaseContext.TypeMap.Json.SourcedCalculated (f)))
-					)
-					.Or (
-						from f in SqlToken ("jsonb_agg")
-						from exp in PExpressionRefST.Get.InParentsST ()
-						select (Func<RequestContext, NamedTyped>)(rc =>
-							new NamedTyped (f, DatabaseContext.TypeMap.Jsonb.SourcedCalculated (f)))
+							new NamedTyped (f, (f.Value == "json_agg" ? DatabaseContext.TypeMap.Json : DatabaseContext.TypeMap.Jsonb)
+								.SourcedCalculated (f)))
 					)
 					.Or (
 						from f in SqlToken ("json_object_agg")
